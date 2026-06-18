@@ -21,6 +21,30 @@ ADDR=:9000 go run .   # custom port
 > spawns `yt-dlp` on every request. Run it on a private network, reachable only
 > by the application that consumes it.
 
+### Docker
+
+Pull the published image (yt-dlp + ffmpeg baked in):
+
+```bash
+docker run --rm -p 8080:8080 ghcr.io/ermos/iml-youtube-provider:latest
+```
+
+Or with Compose, on a private network shared with the consumer:
+
+```yaml
+# compose.yml
+services:
+  youtube-provider:
+    image: ghcr.io/ermos/iml-youtube-provider:latest
+    restart: unless-stopped
+    environment:
+      ADDR: ":8080"
+    networks: [internal]   # not published to the host / internet
+
+networks:
+  internal:
+```
+
 ## Endpoints
 
 | Path                     | Behaviour                                  |
