@@ -50,6 +50,17 @@ If you want a clearly lawful setup, point the handlers at a licensed or
 public-domain source (Jamendo, Internet Archive, Free Music Archive). The
 provider contract is identical — only the source in the three handlers changes.
 
+## Docker / CI
+
+Merges to `main` build and publish `ghcr.io/ermos/iml-youtube-provider` (tags:
+the new version + `latest`). The version is bumped automatically from the merged
+PR's conventional-commit title (squash-merge recommended):
+
+- `fix: …` → patch
+- `feat: …` → minor
+- `feat!: …` or a `BREAKING CHANGE:` footer → major
+- anything else → patch (default)
+
 ## License
 
 [AGPL-3.0-or-later](./LICENSE). If you run a modified version as a network
