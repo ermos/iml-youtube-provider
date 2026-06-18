@@ -56,24 +56,14 @@ func (y ytJSON) track() Track {
 func ytURL(id string) string { return "https://www.youtube.com/watch?v=" + id }
 
 func main() {
-	auth := os.Getenv("AUTH_TOKEN") // optional bearer; empty = no auth
 	addr := os.Getenv("ADDR")
 	if addr == "" {
 		addr = ":8080"
 	}
 
+	// No auth: this service is meant to sit behind Immerle on a private
+	// network, never exposed to the public internet.
 	r := chi.NewRouter()
-	if auth != "" {
-		r.Use(func(next http.Handler) http.Handler {
-			return http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
-				if req.Header.Get("Authorization") != "Bearer "+auth {
-					http.Error(w, "unauthorized", http.StatusUnauthorized)
-					return
-				}
-				next.ServeHTTP(w, req)
-			})
-		})
-	}
 
 	r.Get("/search", handleSearch)
 	r.Get("/resolve", handleResolve)

@@ -13,13 +13,13 @@ browsing capabilities.
 ## Run
 
 ```bash
-go run .                                # listens on :8080, no auth
-AUTH_TOKEN=secret ADDR=:9000 go run .   # bearer auth + custom port
+go run .              # listens on :8080
+ADDR=:9000 go run .   # custom port
 ```
 
-When `AUTH_TOKEN` is set, every request must carry
-`Authorization: Bearer <AUTH_TOKEN>`. Register it in Immerle with
-`config = {"headers":{"Authorization":"Bearer secret"}}`.
+> ⚠️ **Never expose this service to the public internet.** It has no auth and
+> spawns `yt-dlp` on every request. Run it on a private network, reachable only
+> by your Immerle instance.
 
 ## Endpoints
 
