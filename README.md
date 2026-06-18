@@ -1,6 +1,6 @@
 # iml-youtube-provider
 
-An [Immerle](https://immerle.dev) `http` content provider backed by
+An `http` content provider backed by
 [`yt-dlp`](https://github.com/yt-dlp/yt-dlp). Implements the three required
 endpoints (`/search`, `/resolve`, `/download`) and opts out of the optional
 browsing capabilities.
@@ -19,7 +19,7 @@ ADDR=:9000 go run .   # custom port
 
 > ⚠️ **Never expose this service to the public internet.** It has no auth and
 > spawns `yt-dlp` on every request. Run it on a private network, reachable only
-> by your Immerle instance.
+> by the application that consumes it.
 
 ## Endpoints
 
